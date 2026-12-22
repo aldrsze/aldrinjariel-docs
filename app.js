@@ -17,6 +17,7 @@ function startApp() {
   const sidebar = document.getElementById('topic-sidebar');
   const menuButton = document.getElementById('menu-toggle');
   const closeButton = document.getElementById('section-close');
+  const backToTop = document.getElementById('back-to-top');
   const themeSelects = document.querySelectorAll('[data-theme-select]');
   let topics = [];
   let activeTopicId = '';
@@ -25,6 +26,7 @@ function startApp() {
 
   setupThemeSelects(themeSelects);
   setupMenu(sidebar, menuButton, closeButton);
+  setupMobileScroll(sidebar, searchInput, backToTop);
   searchInput.addEventListener('input', filterTopic);
   topicLinks.addEventListener('click', function () {
     closeMenu();
@@ -111,6 +113,7 @@ function startApp() {
     activeTopicData = null;
     requestNumber += 1;
     const thisRequest = requestNumber;
+    sidebar.classList.remove('is-hidden');
     searchInput.value = '';
     searchInput.disabled = true;
     searchInput.placeholder = 'Loading ' + topic.title + '...';
@@ -424,6 +427,7 @@ function setupMenu(sidebar, menuButton, closeButton) {
     if (isOpen) {
       closeMenu();
     } else {
+      sidebar.classList.remove('is-hidden');
       sidebar.classList.add('nav-open');
       menuButton.setAttribute('aria-expanded', 'true');
       menuButton.setAttribute('aria-label', 'Close section navigation');
@@ -441,6 +445,57 @@ function setupMenu(sidebar, menuButton, closeButton) {
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open section navigation');
   }
+}
+
+function setupMobileScroll(sidebar, searchInput, backToTop) {
+  const mobileQuery = window.matchMedia('(max-width: 48rem)');
+  let lastScrollY = window.scrollY;
+
+  function onScroll() {
+    if (!mobileQuery.matches) {
+      sidebar.classList.remove('is-hidden');
+      backToTop.classList.remove('is-visible');
+      return;
+    }
+    lastScrollY = updateMobileHeader(sidebar, searchInput, backToTop, lastScrollY);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  searchInput.addEventListener('focus', function () {
+    sidebar.classList.remove('is-hidden');
+  });
+  backToTop.addEventListener('click', function () {
+    sidebar.classList.remove('is-hidden');
+    window.scrollTo(0, 0);
+  });
+}
+
+function updateMobileHeader(sidebar, searchInput, backToTop, lastScrollY) {
+  let currentY = window.scrollY;
+  if (currentY < 0) {
+    currentY = 0;
+  }
+  if (currentY > 240) {
+    backToTop.classList.add('is-visible');
+  } else {
+    backToTop.classList.remove('is-visible');
+  }
+  // Keep header visible while near top, searching, or using the section drawer.
+  const keepHeader = currentY <= 80 || sidebar.classList.contains('nav-open') || document.activeElement === searchInput || searchInput.value.trim() !== '';
+  if (keepHeader) {
+    sidebar.classList.remove('is-hidden');
+    return currentY;
+  }
+  if (Math.abs(currentY - lastScrollY) < 8) {
+    return lastScrollY;
+  }
+  if (currentY > lastScrollY) {
+    sidebar.classList.add('is-hidden');
+  } else {
+    sidebar.classList.remove('is-hidden');
+  }
+  return currentY;
 }
 
 function fetchJson(file) {
