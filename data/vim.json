@@ -1,0 +1,937 @@
+{
+  "description": "A quick reference for moving through buffers, editing text, searching, and working with files. Tuned to my personal Vim config.",
+  "intro": {
+    "shortcut": ":",
+    "action": "Open the command line in normal mode"
+  },
+  "sections": [
+    {
+      "id": "custom-keybinds",
+      "title": "My keybinds",
+      "commands": [
+        {
+          "shortcut": "Space",
+          "action": "leader key for the keybinds below"
+        },
+        {
+          "shortcut": "jk",
+          "action": "leave insert mode (insert mode)"
+        },
+        {
+          "shortcut": "Space e",
+          "action": "toggle netrw file explorer (15 columns)"
+        },
+        {
+          "shortcut": "Ctrl + h",
+          "action": "move to the split on the left"
+        },
+        {
+          "shortcut": "Ctrl + j",
+          "action": "move to the split below"
+        },
+        {
+          "shortcut": "Ctrl + k",
+          "action": "move to the split above"
+        },
+        {
+          "shortcut": "Ctrl + l",
+          "action": "move to the split on the right"
+        },
+        {
+          "shortcut": "Space f f",
+          "action": "find files (FZF)"
+        },
+        {
+          "shortcut": "Space f o",
+          "action": "recent files (FZF history)"
+        },
+        {
+          "shortcut": "Space f b",
+          "action": "open buffers (FZF)"
+        },
+        {
+          "shortcut": "Space f q",
+          "action": "quickfix list (FZF)"
+        },
+        {
+          "shortcut": "Space f h",
+          "action": "help tags (FZF)"
+        },
+        {
+          "shortcut": "Space f s",
+          "action": "grep word under cursor (Rg)"
+        },
+        {
+          "shortcut": "Space f g",
+          "action": "grep from the prompt (Rg)"
+        },
+        {
+          "shortcut": "Space f c",
+          "action": "grep the current filename (Rg)"
+        },
+        {
+          "shortcut": "Space f i",
+          "action": "find files in my vim config"
+        },
+        {
+          "shortcut": "Ctrl + j",
+          "action": "move down in the FZF window"
+        },
+        {
+          "shortcut": "Ctrl + k",
+          "action": "move up in the FZF window"
+        },
+        {
+          "shortcut": "Ctrl + h",
+          "action": "move left in the FZF query"
+        },
+        {
+          "shortcut": "Ctrl + l",
+          "action": "move right in the FZF query"
+        },
+        {
+          "shortcut": "q",
+          "action": "close the FZF window"
+        },
+        {
+          "shortcut": "gd",
+          "action": "go to definition (LSP)"
+        },
+        {
+          "shortcut": "gr",
+          "action": "show references (LSP)"
+        },
+        {
+          "shortcut": "K",
+          "action": "hover docs (LSP)"
+        },
+        {
+          "shortcut": "gl",
+          "action": "show the diagnostic for the current line (LSP)"
+        },
+        {
+          "shortcut": "Space n d",
+          "action": "next diagnostic (LSP)"
+        },
+        {
+          "shortcut": "Space p d",
+          "action": "previous diagnostic (LSP)"
+        },
+        {
+          "shortcut": "Ctrl + Space",
+          "action": "trigger LSP completion (insert mode)"
+        },
+        {
+          "shortcut": "Space g s",
+          "action": "git status (fugitive)"
+        },
+        {
+          "shortcut": "Space g p",
+          "action": "preview git hunk (gitgutter)"
+        },
+        {
+          "shortcut": "Space g r",
+          "action": "revert git hunk (gitgutter)"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Space is the leader key, so Space f f means press Space, then f, then f. The FZF keys with Ctrl only apply inside the FZF window.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "gd and K replace the built-in go to declaration and man page commands. gr is LSP references here, not visual replace.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "jk leaves insert mode without reaching for Esc.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "cursor-movement",
+      "title": "Cursor movement",
+      "commands": [
+        {
+          "shortcut": "h",
+          "action": "move cursor left"
+        },
+        {
+          "shortcut": "j",
+          "action": "move cursor down"
+        },
+        {
+          "shortcut": "k",
+          "action": "move cursor up"
+        },
+        {
+          "shortcut": "l",
+          "action": "move cursor right"
+        },
+        {
+          "shortcut": "gj",
+          "action": "move cursor down (multi-line text)"
+        },
+        {
+          "shortcut": "gk",
+          "action": "move cursor up (multi-line text)"
+        },
+        {
+          "shortcut": "w",
+          "action": "jump forwards to the start of a word"
+        },
+        {
+          "shortcut": "W",
+          "action": "jump forwards to the start of a word (words can contain punctuation)"
+        },
+        {
+          "shortcut": "e",
+          "action": "jump forwards to the end of a word"
+        },
+        {
+          "shortcut": "E",
+          "action": "jump forwards to the end of a word (words can contain punctuation)"
+        },
+        {
+          "shortcut": "b",
+          "action": "jump backwards to the start of a word"
+        },
+        {
+          "shortcut": "B",
+          "action": "jump backwards to the start of a word (words can contain punctuation)"
+        },
+        {
+          "shortcut": "0",
+          "action": "jump to the start of the line"
+        },
+        {
+          "shortcut": "^",
+          "action": "jump to the first non-blank character of the line"
+        },
+        {
+          "shortcut": "$",
+          "action": "jump to the end of the line"
+        },
+        {
+          "shortcut": "gg",
+          "action": "go to the first line of the document"
+        },
+        {
+          "shortcut": "G",
+          "action": "go to the last line of the document"
+        },
+        {
+          "shortcut": "5G",
+          "action": "go to line 5"
+        },
+        {
+          "shortcut": "f{char}",
+          "action": "jump to next occurrence of character x"
+        },
+        {
+          "shortcut": "t{char}",
+          "action": "jump to before next occurrence of character x"
+        },
+        {
+          "shortcut": "F{char}",
+          "action": "jump to the previous occurrence of character x"
+        },
+        {
+          "shortcut": "T{char}",
+          "action": "jump to after previous occurrence of character x"
+        },
+        {
+          "shortcut": ";",
+          "action": "repeat previous f, t, F or T movement"
+        },
+        {
+          "shortcut": ",",
+          "action": "repeat previous f, t, F or T movement, backwards"
+        },
+        {
+          "shortcut": "}",
+          "action": "jump to next paragraph (or function/block, when editing code)"
+        },
+        {
+          "shortcut": "{",
+          "action": "jump to previous paragraph (or function/block, when editing code)"
+        },
+        {
+          "shortcut": "zz",
+          "action": "center cursor on screen"
+        },
+        {
+          "shortcut": "Ctrl + b",
+          "action": "move screen up one page (cursor to last line)"
+        },
+        {
+          "shortcut": "Ctrl + f",
+          "action": "move screen down one page (cursor to first line)"
+        },
+        {
+          "shortcut": "Ctrl + u",
+          "action": "move cursor and screen up 1/2 page"
+        },
+        {
+          "shortcut": "Ctrl + d",
+          "action": "move cursor and screen down 1/2 page"
+        },
+        {
+          "shortcut": "%",
+          "action": "move cursor to matching character (default supported pairs: '()', '{}', '[]' - use :h matchpairs in vim for more info)"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Prefix many cursor movement commands with a count to repeat the movement. For example, 4j moves down 4 lines, while 4G jumps to line 4.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "f jumps onto the character, t stops just before it. Use ; to repeat the jump and , to go back.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "insert-mode",
+      "title": "Insert mode - inserting/appending text",
+      "commands": [
+        {
+          "shortcut": "i",
+          "action": "insert before the cursor"
+        },
+        {
+          "shortcut": "I",
+          "action": "insert before the first non-blank character of the line"
+        },
+        {
+          "shortcut": "a",
+          "action": "insert (append) after the cursor"
+        },
+        {
+          "shortcut": "A",
+          "action": "insert (append) at the end of the line"
+        },
+        {
+          "shortcut": "o",
+          "action": "append (open) a new line below the current line"
+        },
+        {
+          "shortcut": "O",
+          "action": "append (open) a new line above the current line"
+        },
+        {
+          "shortcut": "Ctrl + w",
+          "action": "delete word before the cursor during insert mode"
+        },
+        {
+          "shortcut": "Ctrl + n",
+          "action": "insert (auto-complete) next match before the cursor during insert mode"
+        },
+        {
+          "shortcut": "Ctrl + p",
+          "action": "insert (auto-complete) previous match before the cursor during insert mode"
+        },
+        {
+          "shortcut": "Ctrl + r, x",
+          "action": "insert the contents of register x"
+        },
+        {
+          "shortcut": "Ctrl + o, x",
+          "action": "temporarily enter normal mode to issue one normal-mode command x"
+        },
+        {
+          "shortcut": "Esc",
+          "action": "exit insert mode (jk does the same)"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "editing",
+      "title": "Editing",
+      "commands": [
+        {
+          "shortcut": "r",
+          "action": "replace a single character"
+        },
+        {
+          "shortcut": "J",
+          "action": "join line below to the current one with one space in between"
+        },
+        {
+          "shortcut": "gu",
+          "action": "change to lowercase up to motion"
+        },
+        {
+          "shortcut": "gU",
+          "action": "change to uppercase up to motion"
+        },
+        {
+          "shortcut": "cc",
+          "action": "change (replace) entire line"
+        },
+        {
+          "shortcut": "c$",
+          "action": "change (replace) to the end of the line"
+        },
+        {
+          "shortcut": "ciw",
+          "action": "change (replace) entire word"
+        },
+        {
+          "shortcut": "cw",
+          "action": "change (replace) to the end of the word"
+        },
+        {
+          "shortcut": "ci(",
+          "action": "change inside parentheses"
+        },
+        {
+          "shortcut": "ci\"",
+          "action": "change inside double quotes"
+        },
+        {
+          "shortcut": "s",
+          "action": "delete character and substitute text (same as cl)"
+        },
+        {
+          "shortcut": "u",
+          "action": "undo"
+        },
+        {
+          "shortcut": "Ctrl + r",
+          "action": "redo"
+        },
+        {
+          "shortcut": ".",
+          "action": "repeat last change"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "marking-text",
+      "title": "Marking text (visual mode)",
+      "commands": [
+        {
+          "shortcut": "v",
+          "action": "start characterwise visual mode"
+        },
+        {
+          "shortcut": "V",
+          "action": "start linewise visual mode"
+        },
+        {
+          "shortcut": "o",
+          "action": "move to other end of marked area"
+        },
+        {
+          "shortcut": "Ctrl + v",
+          "action": "start visual block mode"
+        },
+        {
+          "shortcut": "aw",
+          "action": "mark a word"
+        },
+        {
+          "shortcut": "ab",
+          "action": "a block with ()"
+        },
+        {
+          "shortcut": "aB",
+          "action": "a block with {}"
+        },
+        {
+          "shortcut": "ib",
+          "action": "inner block with ()"
+        },
+        {
+          "shortcut": "iB",
+          "action": "inner block with {}"
+        },
+        {
+          "shortcut": "Esc",
+          "action": "exit visual mode"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Instead of b or B one can also use ( or { respectively.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "visual-commands",
+      "title": "Visual commands",
+      "commands": [
+        {
+          "shortcut": ">",
+          "action": "shift text right"
+        },
+        {
+          "shortcut": "<",
+          "action": "shift text left"
+        },
+        {
+          "shortcut": "y",
+          "action": "yank (copy) marked text"
+        },
+        {
+          "shortcut": "d",
+          "action": "delete marked text"
+        },
+        {
+          "shortcut": "~",
+          "action": "switch case"
+        },
+        {
+          "shortcut": "u",
+          "action": "change marked text to lowercase"
+        },
+        {
+          "shortcut": "U",
+          "action": "change marked text to uppercase"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "cut-and-paste",
+      "title": "Cut and paste",
+      "commands": [
+        {
+          "shortcut": "yy",
+          "action": "yank (copy) a line"
+        },
+        {
+          "shortcut": "yw",
+          "action": "yank (copy) the characters of the word from the cursor position to the start of the next word"
+        },
+        {
+          "shortcut": "yiw",
+          "action": "yank (copy) word under the cursor"
+        },
+        {
+          "shortcut": "yaw",
+          "action": "yank (copy) word under the cursor and the space after or before it"
+        },
+        {
+          "shortcut": "y$",
+          "action": "yank (copy) to end of line"
+        },
+        {
+          "shortcut": "p",
+          "action": "put (paste) text from a register after the cursor (below the line for linewise text)"
+        },
+        {
+          "shortcut": "P",
+          "action": "put (paste) text from a register before the cursor (above the line for linewise text)"
+        },
+        {
+          "shortcut": "dd",
+          "action": "delete (cut) a line"
+        },
+        {
+          "shortcut": "dw",
+          "action": "delete (cut) the characters of the word from the cursor position to the start of the next word"
+        },
+        {
+          "shortcut": "diw",
+          "action": "delete (cut) word under the cursor"
+        },
+        {
+          "shortcut": "daw",
+          "action": "delete (cut) word under the cursor and the space after or before it"
+        },
+        {
+          "shortcut": "d$",
+          "action": "delete (cut) to the end of the line"
+        },
+        {
+          "shortcut": "x",
+          "action": "delete (cut) character"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Prefix any of these with a count, e.g. 2yy copies two lines and 3dd cuts three.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "registers",
+      "title": "Registers",
+      "commands": [
+        {
+          "shortcut": ":reg",
+          "action": "show registers content"
+        },
+        {
+          "shortcut": "\"xp",
+          "action": "paste contents of register x"
+        },
+        {
+          "shortcut": "\"xy",
+          "action": "yank into register x"
+        },
+        {
+          "shortcut": "\"+y",
+          "action": "yank into the system clipboard register"
+        },
+        {
+          "shortcut": "\"+p",
+          "action": "paste from the system clipboard register"
+        }
+      ],
+      "tips": [
+        {
+          "text": "My options set clipboard=unnamed, so plain y and p already use the system clipboard. The \"+ forms still work and are useful to be explicit.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "Registers are being stored in ~/.viminfo, and will be loaded again on next restart of vim.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "",
+          "title": "Special registers I actually use:",
+          "commands": [
+            {
+              "shortcut": "\"0",
+              "action": "last yank"
+            },
+            {
+              "shortcut": "\"\"",
+              "action": "unnamed register, last delete or yank"
+            },
+            {
+              "shortcut": "\"+",
+              "action": "system clipboard"
+            },
+            {
+              "shortcut": "\"/",
+              "action": "last search pattern"
+            },
+            {
+              "shortcut": "\".",
+              "action": "last inserted text"
+            },
+            {
+              "shortcut": "\"_",
+              "action": "black hole register (delete without saving)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marks",
+      "title": "Marks and positions",
+      "commands": [
+        {
+          "shortcut": "m{mark}",
+          "action": "set current position for mark A"
+        },
+        {
+          "shortcut": "'{mark}",
+          "action": "jump to position of mark A"
+        },
+        {
+          "shortcut": "`{mark}",
+          "action": "jump to exact position of mark A"
+        },
+        {
+          "shortcut": "``",
+          "action": "go to the position before the last jump"
+        },
+        {
+          "shortcut": "Ctrl + i",
+          "action": "go to newer position in jump list"
+        },
+        {
+          "shortcut": "Ctrl + o",
+          "action": "go to older position in jump list"
+        },
+        {
+          "shortcut": "`.",
+          "action": "go to the position of the last change in this file"
+        }
+      ],
+      "tips": [
+        {
+          "text": "To jump to a mark you can either use a backtick (`) or an apostrophe ('). Using an apostrophe jumps to the beginning (first non-blank) of the line holding the mark.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "macros",
+      "title": "Macros",
+      "commands": [
+        {
+          "shortcut": "qa",
+          "action": "record macro a"
+        },
+        {
+          "shortcut": "q",
+          "action": "stop recording macro"
+        },
+        {
+          "shortcut": "@a",
+          "action": "run macro a"
+        },
+        {
+          "shortcut": "@@",
+          "action": "rerun last run macro"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "indent-text",
+      "title": "Indent text",
+      "commands": [
+        {
+          "shortcut": ">>",
+          "action": "indent (move right) line one shiftwidth"
+        },
+        {
+          "shortcut": "<<",
+          "action": "de-indent (move left) line one shiftwidth"
+        },
+        {
+          "shortcut": ">%",
+          "action": "indent a block with () or {} (cursor on brace)"
+        },
+        {
+          "shortcut": ">ib",
+          "action": "indent inner block with ()"
+        },
+        {
+          "shortcut": "==",
+          "action": "re-indent the current line"
+        },
+        {
+          "shortcut": "=%",
+          "action": "re-indent a block with () or {} (cursor on brace)"
+        },
+        {
+          "shortcut": "=iB",
+          "action": "re-indent inner block with {}"
+        },
+        {
+          "shortcut": "gg=G",
+          "action": "re-indent entire buffer"
+        },
+        {
+          "shortcut": "]p",
+          "action": "paste and adjust indent to current line"
+        }
+      ],
+      "tips": [
+        {
+          "text": "My options use 4-space indents (expandtab, shiftwidth=4), so >> adds 4 spaces.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "search-and-replace",
+      "title": "Search and replace",
+      "commands": [
+        {
+          "shortcut": "/{pattern}",
+          "action": "search for pattern"
+        },
+        {
+          "shortcut": "?{pattern}",
+          "action": "search backward for pattern"
+        },
+        {
+          "shortcut": "n",
+          "action": "repeat search in same direction"
+        },
+        {
+          "shortcut": "N",
+          "action": "repeat search in opposite direction"
+        },
+        {
+          "shortcut": ":%s/{old}/{new}/g",
+          "action": "replace all old with new throughout file"
+        },
+        {
+          "shortcut": ":%s/{old}/{new}/gc",
+          "action": "replace all old with new throughout file with confirmations"
+        },
+        {
+          "shortcut": ":noh",
+          "action": "remove highlighting of search matches"
+        }
+      ],
+      "tips": [
+        {
+          "text": "ignorecase and smartcase are on, so lowercase searches match any case and uppercase searches stay exact. incsearch shows the match while typing.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "quickfix",
+      "title": "Quickfix list",
+      "commands": [
+        {
+          "shortcut": ":copen",
+          "action": "open a window containing the list of matches"
+        },
+        {
+          "shortcut": ":cclose",
+          "action": "close the quickfix window"
+        },
+        {
+          "shortcut": ":cnext",
+          "action": "jump to the next match"
+        },
+        {
+          "shortcut": ":cprevious",
+          "action": "jump to the previous match"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Rg results from Space f g, Space f s or Space f c fill the quickfix list. Open it with Space f q or :copen.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "working-with-multiple-files",
+      "title": "Buffers and splits",
+      "commands": [
+        {
+          "shortcut": ":e {file}",
+          "action": "edit a file in a new buffer"
+        },
+        {
+          "shortcut": ":ls",
+          "action": "list all open buffers"
+        },
+        {
+          "shortcut": ":bd",
+          "action": "delete a buffer (close a file)"
+        },
+        {
+          "shortcut": ":sp {file}",
+          "action": "open a file in a new buffer and split window"
+        },
+        {
+          "shortcut": ":vsp {file}",
+          "action": "open a file in a new buffer and vertically split window"
+        },
+        {
+          "shortcut": "Ctrl + w, s",
+          "action": "split window"
+        },
+        {
+          "shortcut": "Ctrl + w, v",
+          "action": "split window vertically"
+        },
+        {
+          "shortcut": "Ctrl + w, w",
+          "action": "switch windows"
+        },
+        {
+          "shortcut": "Ctrl + w, q",
+          "action": "quit a window"
+        },
+        {
+          "shortcut": "Ctrl + w, =",
+          "action": "make all windows equal height & width"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Move between splits with Ctrl + h, j, k, l. New splits open right and below (splitright, splitbelow).",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "exiting",
+      "title": "Exiting",
+      "commands": [
+        {
+          "shortcut": ":w",
+          "action": "write (save) the file, but don't exit"
+        },
+        {
+          "shortcut": ":wq",
+          "action": "write (save) and quit"
+        },
+        {
+          "shortcut": ":x",
+          "action": "write (save) and quit"
+        },
+        {
+          "shortcut": ":q",
+          "action": "quit (fails if there are unsaved changes)"
+        },
+        {
+          "shortcut": ":q!",
+          "action": "quit and throw away unsaved changes"
+        },
+        {
+          "shortcut": ":wqa",
+          "action": "write (save) all changed buffers and exit Vim"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "global",
+      "title": "Global",
+      "commands": [
+        {
+          "shortcut": ":h {keyword}",
+          "action": "open help for keyword"
+        },
+        {
+          "shortcut": ":saveas {file}",
+          "action": "save file as"
+        },
+        {
+          "shortcut": ":close",
+          "action": "close current pane"
+        },
+        {
+          "shortcut": ":terminal",
+          "action": "open a terminal window"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Run vimtutor in a terminal to learn the first Vim commands.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    }
+  ]
+}

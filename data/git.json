@@ -1,0 +1,303 @@
+{
+  "description": "Everyday git commands plus the git keybinds from my Vim config.",
+  "intro": {
+    "shortcut": "git",
+    "action": "Run git from the terminal inside a repo"
+  },
+  "sections": [
+    {
+      "id": "vim-keybinds",
+      "title": "Vim git keybinds",
+      "commands": [
+        {
+          "shortcut": "Space g s",
+          "action": "open git status (fugitive)"
+        },
+        {
+          "shortcut": "Space g p",
+          "action": "preview the current git hunk (gitgutter)"
+        },
+        {
+          "shortcut": "Space g r",
+          "action": "revert the current git hunk (gitgutter)"
+        }
+      ],
+      "tips": [
+        {
+          "text": "Space is the leader key, so Space g s means press Space, then g, then s.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "Inside :Git (fugitive), press s to stage a file, u to unstage, cc to commit, and q to close.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "title": "Setup",
+      "commands": [
+        {
+          "shortcut": "git init",
+          "action": "start a repo in the current folder"
+        },
+        {
+          "shortcut": "git clone {url}",
+          "action": "copy a remote repo to this machine"
+        },
+        {
+          "shortcut": "git config --global user.name \"{name}\"",
+          "action": "set the name on commits"
+        },
+        {
+          "shortcut": "git config --global user.email \"{email}\"",
+          "action": "set the email on commits"
+        },
+        {
+          "shortcut": "git config --list",
+          "action": "show all git settings"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "staging-and-committing",
+      "title": "Staging and committing",
+      "commands": [
+        {
+          "shortcut": "git status",
+          "action": "show changed, staged and untracked files"
+        },
+        {
+          "shortcut": "git add {file}",
+          "action": "stage one file"
+        },
+        {
+          "shortcut": "git add .",
+          "action": "stage everything in the current folder"
+        },
+        {
+          "shortcut": "git add -p",
+          "action": "stage changes piece by piece"
+        },
+        {
+          "shortcut": "git restore --staged {file}",
+          "action": "unstage a file, keep its changes"
+        },
+        {
+          "shortcut": "git restore {file}",
+          "action": "throw away changes in a file"
+        },
+        {
+          "shortcut": "git commit -m \"{message}\"",
+          "action": "commit staged changes"
+        },
+        {
+          "shortcut": "git commit --amend",
+          "action": "edit the last commit message"
+        },
+        {
+          "shortcut": "git diff",
+          "action": "show unstaged changes"
+        },
+        {
+          "shortcut": "git diff --staged",
+          "action": "show staged changes"
+        }
+      ],
+      "tips": [
+        {
+          "text": "My commit message style: one line, `<type>: <subject>`, imperative, lowercase subject. Types: feat, fix, docs, style, refactor, perf, test, chore.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "commands": [
+        {
+          "shortcut": "git branch",
+          "action": "list local branches"
+        },
+        {
+          "shortcut": "git branch -a",
+          "action": "list local and remote branches"
+        },
+        {
+          "shortcut": "git switch {branch}",
+          "action": "switch to an existing branch"
+        },
+        {
+          "shortcut": "git switch -c {branch}",
+          "action": "create a branch and switch to it"
+        },
+        {
+          "shortcut": "git branch -d {branch}",
+          "action": "delete a merged branch"
+        },
+        {
+          "shortcut": "git branch -m {new-name}",
+          "action": "rename the current branch"
+        },
+        {
+          "shortcut": "git merge {branch}",
+          "action": "merge a branch into the current one"
+        },
+        {
+          "shortcut": "git rebase {branch}",
+          "action": "replay current branch commits on top of another branch"
+        },
+        {
+          "shortcut": "git rebase --abort",
+          "action": "cancel a rebase that went wrong"
+        }
+      ],
+      "tips": [
+        {
+          "text": "switch -c replaces the older checkout -b. switch only changes branches, restore only touches files.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "title": "Remote",
+      "commands": [
+        {
+          "shortcut": "git remote -v",
+          "action": "show remote repo addresses"
+        },
+        {
+          "shortcut": "git fetch",
+          "action": "download remote changes without merging"
+        },
+        {
+          "shortcut": "git pull",
+          "action": "fetch and merge the remote branch"
+        },
+        {
+          "shortcut": "git push",
+          "action": "send commits to the remote"
+        },
+        {
+          "shortcut": "git push -u origin {branch}",
+          "action": "push a new branch and set its upstream"
+        },
+        {
+          "shortcut": "git push --force-with-lease",
+          "action": "force push, but only if nobody else pushed first"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "commands": [
+        {
+          "shortcut": "git log --oneline",
+          "action": "compact list of commits"
+        },
+        {
+          "shortcut": "git log --oneline --graph --all",
+          "action": "commit tree for all branches"
+        },
+        {
+          "shortcut": "git log -p {file}",
+          "action": "commit history with changes for one file"
+        },
+        {
+          "shortcut": "git show {commit}",
+          "action": "details and changes of one commit"
+        },
+        {
+          "shortcut": "git blame {file}",
+          "action": "who changed each line and when"
+        },
+        {
+          "shortcut": "git log -S \"{text}\"",
+          "action": "find commits that added or removed text"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "stash",
+      "title": "Stash",
+      "commands": [
+        {
+          "shortcut": "git stash",
+          "action": "save uncommitted changes and clean the working tree"
+        },
+        {
+          "shortcut": "git stash -u",
+          "action": "stash including untracked files"
+        },
+        {
+          "shortcut": "git stash list",
+          "action": "show saved stashes"
+        },
+        {
+          "shortcut": "git stash pop",
+          "action": "apply the latest stash and remove it from the list"
+        },
+        {
+          "shortcut": "git stash apply",
+          "action": "apply the latest stash and keep it in the list"
+        },
+        {
+          "shortcut": "git stash drop",
+          "action": "delete the latest stash"
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "undoing",
+      "title": "Undoing",
+      "commands": [
+        {
+          "shortcut": "git commit --amend",
+          "action": "fix the last commit message or add staged files to it"
+        },
+        {
+          "shortcut": "git reset --soft HEAD~1",
+          "action": "undo the last commit, keep changes staged"
+        },
+        {
+          "shortcut": "git reset --hard HEAD~1",
+          "action": "undo the last commit and throw away its changes"
+        },
+        {
+          "shortcut": "git revert {commit}",
+          "action": "make a new commit that undoes an old commit"
+        },
+        {
+          "shortcut": "git cherry-pick {commit}",
+          "action": "copy one commit onto the current branch"
+        },
+        {
+          "shortcut": "git clean -fd",
+          "action": "delete untracked files and folders"
+        }
+      ],
+      "tips": [
+        {
+          "text": "reset --hard and clean -fd delete work with no undo. Run git status and git diff first.",
+          "title": "",
+          "commands": []
+        },
+        {
+          "text": "revert is safe on pushed commits because it adds a commit instead of rewriting history.",
+          "title": "",
+          "commands": []
+        }
+      ]
+    }
+  ]
+}

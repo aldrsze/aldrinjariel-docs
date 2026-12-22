@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal reference for commands, tools, and everyday workflows.">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Cheatsheets — docs.aldrinjariel.dev</title>
+  <script src="app.js"></script>
+  <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <aside class="sidebar" id="topic-sidebar">
+    <div class="bar">
+      <button class="menu" id="menu-toggle" type="button" aria-label="Open section navigation" aria-expanded="false" aria-controls="section-sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line class="line-one" x1="4" y1="6" x2="20" y2="6"></line><line class="line-two" x1="4" y1="12" x2="20" y2="12"></line><line class="line-three" x1="4" y1="18" x2="20" y2="18"></line></svg>
+      </button>
+      <a class="brand" href="#top">docs.aldrinjariel.dev</a>
+      <div class="theme-picker-bar">
+        <label class="theme-label" for="theme-mobile">Theme</label>
+        <select class="theme-select" id="theme-mobile" data-theme-select aria-label="Color theme">
+          <option value="system">System</option><option value="kanagawa">Kanagawa</option><option value="everforest">Everforest</option><option value="rose-pine">Rosé Pine</option><option value="alabaster">Alabaster</option><option value="espresso">Espresso</option><option value="gruvbox">Gruvbox</option>
+        </select>
+      </div>
+    </div>
+    <div class="sidebar-controls">
+      <div class="control-group">
+        <label class="control-label" for="search-input">Search this topic</label>
+        <input class="sidebar-input" id="search-input" type="search" placeholder="Search commands" autocomplete="off" disabled>
+      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <p class="search-hint"><kbd>/</kbd> to search · <kbd>Esc</kbd> to cancel</p>
+    </div>
+    <nav class="nav topic-nav" aria-label="Cheatsheets">
+      <h2 class="sidebar-heading">Cheatsheets</h2>
+      <ul id="topic-links"></ul>
+    </nav>
+    <div class="theme-picker-bottom">
+      <select class="theme-select" id="theme-desktop" data-theme-select aria-label="Color theme">
+        <option value="system">System</option><option value="kanagawa">Kanagawa</option><option value="everforest">Everforest</option><option value="rose-pine">Rosé Pine</option><option value="alabaster">Alabaster</option><option value="espresso">Espresso</option><option value="gruvbox">Gruvbox</option>
+      </select>
+    </div>
+  </aside>
+  <aside class="section-sidebar" id="section-sidebar">
+    <div class="section-sidebar-header">
+      <h2 class="sidebar-heading">Sections</h2>
+      <button class="section-close" id="section-close" type="button">Close</button>
+    </div>
+    <nav class="nav" id="section-nav" aria-label="Sections in this cheatsheet">
+      <ul id="section-links"></ul>
+    </nav>
+  </aside>
+  <div class="content" id="top">
+    <main id="app"></main>
+    <noscript><p class="noscript-message">JavaScript is required to load the topic index and cheatsheets.</p></noscript>
+  </div>
+</body>
+</html>

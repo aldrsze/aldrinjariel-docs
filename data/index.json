@@ -1,0 +1,14 @@
+{
+  "topics": [
+    {
+      "id": "vim",
+      "title": "Vim",
+      "file": "data/vim.json"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "file": "data/git.json"
+    }
+  ]
+}
