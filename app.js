@@ -118,7 +118,6 @@ function startApp() {
     app.textContent = '';
     sectionLinks.textContent = '';
     app.setAttribute('aria-busy', 'true');
-    document.title = topic.title + ' | docs.aldrinjariel.dev';
     setActiveTopicLink();
 
     fetchJson(topic.file)
